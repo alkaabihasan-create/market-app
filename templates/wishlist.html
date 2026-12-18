@@ -25,6 +25,7 @@
     </header>
 
     <div class="container" style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        {% include "_flashes.html" %}
         
         <h2 style="color: #333; display: flex; align-items: center; gap: 10px;">
             <span class="material-symbols-rounded" style="color: #e91e63;">favorite</span> My Wishlist
@@ -36,9 +37,12 @@
                 {% for item in items %}
                 <div class="box" style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: relative;">
                     
-                    <a href="/favorite/{{ item.id }}" style="position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.1);" title="Remove">
+                    <form method="POST" action="/favorite/{{ item.id }}" style="margin: 0;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" style="border: none; cursor: pointer; font: inherit; padding: 0; position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.1);" title="Remove">
                         <span class="material-symbols-rounded" style="font-size: 18px;">close</span>
-                    </a>
+                    </button>
+                    </form>
 
                     <a href="/item/{{ item.id }}" style="text-decoration: none; color: inherit;">
                         <div style="height: 200px; background: #f5f5f7;">

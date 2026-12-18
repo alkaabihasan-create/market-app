@@ -23,9 +23,11 @@
         
         <div style="background: white; padding: 40px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
             <h2 style="margin-top: 0; color: #333; text-align: center;">List a New Item</h2>
+            {% include "_flashes.html" %}
             <p style="text-align: center; color: #666; margin-bottom: 30px;">Fill in the details to reach thousands of buyers.</p>
 
             <form method="POST" action="/sell" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 
                 <div style="margin-bottom: 20px;">
                     <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #444;">Title</label>
