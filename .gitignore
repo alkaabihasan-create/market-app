@@ -3,4 +3,6 @@ __pycache__/
 instance/
 .pytest_cache/
 .env
-market.db
+market.dbelanat.db
+.venv/
+venv/

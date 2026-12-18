@@ -22,6 +22,7 @@
     </header>
 
     <div class="container" style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        {% include "_flashes.html" %}
         
         <div style="display: grid; grid-template-columns: 1fr 350px; gap: 40px;">
             
@@ -67,7 +68,7 @@
                     </div>
                     <div style="font-size: 32px; font-weight: 800; color: var(--primary-color); margin-bottom: 25px;">AED {{ item.price }}</div>
                     <div style="color: #999; font-size: 13px; margin-bottom: 20px;">Posted on {{ item.date_posted.strftime('%d %b %Y') }}</div>
-                    <a href="https://wa.me/{{ item.owner.phone }}?text=Hello, I am interested in your item: {{ item.name }}" target="_blank" class="btn-primary" style="background: #25D366; color: white; display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px 0; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; box-sizing: border-box;">
+                    <a href="https://wa.me/{{ item.owner.phone }}?text={{ ('Hello, I am interested in your item: ' ~ item.name)|urlencode }}" target="_blank" class="btn-primary" style="background: #25D366; color: white; display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px 0; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; box-sizing: border-box;">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width: 20px; height: 20px; margin-right: 10px;"> Chat on WhatsApp
                     </a>
                 </div>
@@ -87,9 +88,12 @@
 
                 {% if current_user.is_authenticated and current_user.id == item.owner_id %}
                 <div style="margin-top: 20px; text-align: center;">
-                    <a href="/delete/{{ item.id }}" style="color: #d32f2f; text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                    <form method="POST" action="/delete/{{ item.id }}" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete this?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" style="border: none; cursor: pointer; font: inherit; background: none; width: 100%; color: #d32f2f; text-decoration: none; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 5px;">
                         <span class="material-symbols-rounded">delete</span> Delete this listing
-                    </a>
+                    </button>
+                    </form>
                 </div>
                 {% endif %}
             </div>
